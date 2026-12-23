@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chuyến tàu đêm của chú Tân</title>
+<meta name="claude:search" content="Trang web thư giãn bằng tiếng Việt: ngồi bên cửa sổ tàu đêm mưa, mở ly trà, sổ tay, tai nghe để đọc chuyện nhỏ, đặt những món an ủi giả lập và ghép chữ nam châm thành lời nhắn.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--nen:#1c2a24;--the:#263830;--chu:#eee9da;--phu:#a9bbae;--hong:#a8bf98;--hong2:#31463b;--bong:#111c17;--dem:#0b1330;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--chu);font:500 16px/1.6 'Baloo 2',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px;text-align:center}
+h1,h2{line-height:1.3;margin:.3em 0}h1{font-size:30px;font-weight:800}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--the);border:2px solid var(--hong);border-radius:99px;padding:7px 16px;margin:2px;box-shadow:0 4px 0 var(--bong);transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bong)}
+button:focus-visible,input:focus-visible{outline:3px dashed var(--bong);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0}
+nav .on,.chinh{background:var(--hong);color:#2a1f10;font-weight:800}
+.cua{border:10px solid var(--hong);border-radius:48px;overflow:hidden;box-shadow:0 0 0 5px var(--the),0 10px 0 5px var(--bong)}
+canvas{display:block;width:100%;height:min(46vh,360px);background:var(--dem)}
+.ban{display:flex;justify-content:space-around;background:var(--hong2);border-radius:30px;padding:14px 8px;margin-top:24px}
+.vat{width:30%;border-radius:28px;font-size:42px;line-height:1.3}.vat small{display:block;font-size:14px}
+.giay,#quan,#ship{background:var(--the);border:1px solid #a8bf9855;border-radius:28px;padding:16px;margin:16px 0}
+.mon{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 0;border-bottom:1px solid #a8bf9840}
+.mon i{font-size:34px;font-style:normal;background:var(--hong2);border-radius:50%;padding:4px 10px}.mon div{flex:1}.mon small{display:block;color:var(--phu)}
+input{width:100%;background:var(--the);border:2px solid var(--hong);border-radius:99px;padding:8px 16px;margin:6px 0 12px;text-align:center}
+svg{width:100%;background:var(--dem);border-radius:24px;margin:10px 0}
+#tu{position:relative;height:370px;background:var(--hong2);border:6px solid var(--the);border-radius:36px;touch-action:none;overflow:hidden}
+.nc{position:absolute;background:#eee9da;color:#263830;font-weight:800;font-size:20px;padding:3px 13px;border:2px solid #a8bf98;border-radius:99px;box-shadow:0 4px 0 #111c17;cursor:grab;user-select:none;touch-action:none;white-space:nowrap}
+.bay{transition:left .8s cubic-bezier(.3,1.4,.5,1),top .8s cubic-bezier(.3,1.4,.5,1),rotate .8s}
+#nd,#doqua,#lydo,#nhan,#ve,#tt{background:#f7f2e3;color:#263830;border:2px solid #a8bf98;outline:1px dashed #6f8a62;outline-offset:-8px;border-radius:20px;padding:20px 22px;margin:12px 0;font-size:18px;box-shadow:0 5px 0 #111c17}
+#nd::before,#doqua::before,#lydo::before,#nhan::before,#tt::before{content:'🌿';display:block;font-size:18px}
+#ve:empty,#nhan:empty,#tt:empty{display:none}
+section{animation:vao .45s ease}@keyframes vao{from{opacity:0;transform:translateX(24px)}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+button{touch-action:manipulation;min-height:44px;-webkit-tap-highlight-color:transparent}
+@media(max-width:520px){main{padding:10px}h1{font-size:24px}
+nav{display:grid;grid-template-columns:1fr 1fr}nav button{margin:0}
+.cua{border-width:7px;border-radius:30px}canvas{height:38vh;min-height:240px}
+.ban{padding:10px 4px;margin-top:18px}.vat{font-size:34px;padding:6px}.vat small{font-size:13px}
+.giay,#quan,#ship{padding:12px;border-radius:22px}
+#nd,#doqua,#lydo,#nhan,#ve,#tt{font-size:17px;padding:18px 16px}
+.mon{gap:6px}.mon i{font-size:24px;padding:2px 7px}.mon button{min-width:40px;padding:4px}
+#tu{height:390px}.nc{font-size:18px;padding:6px 11px}}
+h2{font-size:21px}h2::after{content:'';display:block;width:48px;height:3px;border-radius:3px;background:var(--hong);margin:6px auto 0}
+::selection{background:#a8bf98;color:#1c2a24}
+button,label{line-height:1.4}label{display:block;color:var(--phu)}label input{color:var(--chu);margin-top:6px}
+.ban .vat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cua{position:relative}.cua::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #0009}
+#tam{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#noel{font-size:22px;font-weight:800;color:var(--hong);font-variant-numeric:tabular-nums}
+footer{color:var(--phu);padding:20px 0 12px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>Chuyến tàu đêm của chú Minh Tân</h1>
+<div>Vé này cháu mua riêng cho chú. Ngồi xuống đi, cháu thương.</div>
+<nav>
+<button data-t="tau">🚂 Toa cửa sổ</button>
+<button data-t="giao-hang">🛵 GrabHug</button>
+<button data-t="nam-cham">🧲 Ghép chữ</button>
+<button data-t="qua-tang">🎄 Toa quà</button>
+</nav>
+
+<section id="tau">
+<div class="giay" style="min-height:0;margin:0 0 10px">🎫 Vé của chú. Hôm nay chú thấy sao?
+<p id="tam"><button data-m="0">😊 Vui</button> <button data-m="1">😮‍💨 Mệt</button> <button data-m="2">🥺 Buồn</button> <button data-m="3">😬 Lo</button></p><div id="ve" aria-live="polite"></div></div>
+<p><button id="ga">🚉 Đến ga tiếp theo</button> <button id="qua">🎁 Mở hộp quà</button> <button id="thu">💌 Thư cháu gửi</button> <span id="tenga">Ga Đồi Đêm</span></p>
+<p id="doqua" aria-live="polite">Chạm vào bầu trời để gọi sao băng.</p>
+<div class="cua"><canvas id="c" aria-label="Cảnh đêm mưa ngoài cửa tàu"></canvas></div>
+<div class="ban">
+<button class="vat" data-v="tra">🍵<small>Ly trà nóng 🐰</small></button>
+<button class="vat" data-v="so">📔<small>Sổ tay 🧸</small></button>
+<button class="vat" data-v="nghe">🎧<small>Tai nghe 🐱</small></button>
+</div>
+<div class="giay" aria-live="polite"><h2 id="td">Trên bàn có ba món</h2><p id="nd">Chạm vào món nào chú thấy cần lúc này.</p><button id="am">🔈 Bật tiếng mưa</button></div>
+</section>
+
+<section id="giao-hang" hidden>
+<h2>GrabHug, giao tận tim</h2>
+<div id="quan">
+<label>Tên tài xế sẽ tới dỗ chú<input id="ten" value="Cháu" maxlength="30"></label>
+<div id="menu"></div>
+<p id="gio" aria-live="polite">Giỏ hàng đang trống. Chọn ít nhất một món nha.</p>
+<button class="chinh" id="dat" disabled>Đặt hàng</button>
+</div>
+<div id="ship" hidden>
+<h2 id="tx"></h2>
+<svg viewBox="0 0 400 240" role="img" aria-label="Bản đồ giao hàng mô phỏng">
+<path d="M0 70H400M0 170H400M90 0V240M290 0V240" stroke="#ffffff18" stroke-width="18"/>
+<path id="duong" d="M40 205H90V170H200V70H290V35H355" fill="none" stroke="#ffc978" stroke-width="5" stroke-dasharray="9 7"/>
+<text x="22" y="213" font-size="28">🏪</text><text x="340" y="42" font-size="30">🏠</text>
+<text id="xe" font-size="30" text-anchor="middle">🛵</text>
+</svg>
+<p id="tt" aria-live="polite"></p>
+<button id="lai">Đặt thêm món khác</button>
+</div>
+</section>
+
+<section id="nam-cham" hidden>
+<h2>Cánh tủ lạnh trong toa bếp</h2>
+<p>Kéo các mảnh chữ để ghép câu, hoặc để chúng tự tìm về nhau.</p>
+<div id="tu"></div>
+<p><button class="chinh" id="xep">✨ Tự động xếp</button> <button id="tron">Trộn lại</button></p>
+<p><button id="doi">Câu khác</button></p><label>Mảnh chữ của riêng chú<input id="moi" maxlength="15"></label><button id="themchu">Thêm mảnh chữ</button>
+<p id="nhan" aria-live="polite"></p>
+</section>
+<section id="qua-tang" hidden>
+<div class="giay"><h2>Đếm ngược Giáng Sinh</h2><p id="noel"></p></div>
+<div class="giay"><h2>Lọ lý do cháu thương chú</h2><p id="lydo">Mỗi lần chạm là một tờ giấy nhỏ.</p><button id="rut">🫙 Rút một tờ</button></div>
+<h2>Phiếu yêu thương</h2><p>Chạm vào phiếu để dùng, rồi chụp màn hình gửi cháu.</p><div id="phieu"></div>
+<div class="giay"><h2>Mình bên nhau được bao lâu?</h2><label>Chọn ngày bắt đầu<input type="date" id="ngay" value="2026-09-23"></label><p id="bennhau" aria-live="polite"></p></div>
+<div class="giay"><h2>Hứng tim trong 20 giây</h2><button id="choi">Bắt đầu chơi</button> <b id="diem" aria-live="polite"></b><div id="san" style="position:relative;height:260px;margin-top:8px;overflow:hidden;border-radius:10px;background:#14213d"></div></div>
+<p><button class="chinh" id="nhac">🎵 Mở hộp nhạc</button></p>
+</section>
+<footer>🌿 Cháu gói gọn thương nhớ vào chuyến tàu này, dành riêng cho chú Tân.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* Chuyển toa */
+function mo(){const t=['giao-hang','nam-cham','qua-tang'].includes(location.hash.slice(1))?location.hash.slice(1):'tau';
+all('section').forEach(s=>s.hidden=s.id!==t);all('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+if(t==='tau')co();if(t==='nam-cham'&&!$('.nc'))taoChu()}
+all('nav button').forEach(b=>b.onclick=()=>location.hash=b.dataset.t);
+/* Các ga: tên, trời trên, trời dưới, đồi xa, đồi gần */
+const GA=[['Ga Đồi Đêm','#0b1330','#3b4a75','#243158','#18223f'],['Ga Biển Lặng','#06202b','#2b6f7a','#17495a','#0f3342'],['Ga Đom Đóm','#0c1a14','#2f5443','#1d3a2c','#12261d'],['Ga Bình Minh','#3a2b5c','#f0a574','#7a4d6e','#4a3050'],['Ga Giáng Sinh','#101a3a','#4a5f8f','#c9d6ee','#eef3ff']];
+let ga=0,bang=0,soQua=0;
+const c=$('#c'),x=c.getContext('2d');let W,H,x0=0,truoc=0;
+const sao=Array.from({length:70},()=>[Math.random(),Math.random()*.5,rnd(.5,1.6)]);
+const mua=Array.from({length:110},()=>[Math.random(),Math.random(),rnd(.6,1.2)]);
+const giot=Array.from({length:45},()=>[Math.random(),Math.random(),rnd(1,3.5)]);
+function co(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);ve(0)}
+function tron(a,b,r,m){x.fillStyle=m;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+function doi(cao,song,toc,mau){x.fillStyle=mau;x.beginPath();x.moveTo(0,H);for(let i=0;i<=W+8;i+=8){const u=(i+x0*toc)/song;x.lineTo(i,H*cao+Math.sin(u)*22+Math.sin(u*2.3)*10)}x.lineTo(W,H);x.fill()}
+function ve(dt){if(!W)return;x0+=dt*60;
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,GA[ga][1]);g.addColorStop(1,GA[ga][2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+sao.forEach(s=>tron(s[0]*W,s[1]*H,s[2],'#fff9'));
+x.shadowBlur=30;x.shadowColor='#ffe9b0';tron(W*.78,H*.2,24,'#ffe9b0');x.shadowBlur=0;
+doi(.6,90,.3,GA[ga][3]);doi(.74,60,.8,GA[ga][4]);
+if(bang>0){bang-=dt;const a=W*(.2+bang*.5),b=H*(.35-bang*.25);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(a,b);x.lineTo(a+55,b-22);x.stroke()}
+if(ga===2)for(let i=0;i<25;i++)tron((i*97+Math.sin(x0/40+i)*25)%W,H*.65+(i*31)%(H*.3),2,'#e9ff8a');
+for(let i=0;i<6;i++){const a=((i*190-x0*1.5)%1140+1140)%1140-60,b=H*.76+(i%3)*9;x.fillStyle='#0d1328';x.fillRect(a,b,34,24);x.fillStyle='#ffc978';x.fillRect(a+7,b+7,7,8);x.fillRect(a+21,b+7,7,8)}
+doi(.9,45,2,'#0a0f20');
+const p=W+100-(x0*5)%(W+500);x.fillStyle='#060912';x.fillRect(p,H*.25,7,H);x.fillRect(p-18,H*.3,43,5);
+if(ga===4){const a=W*.18,b=H*.55;x.fillStyle='#14503a';for(let i=0;i<3;i++){x.beginPath();x.moveTo(a,b+i*24);x.lineTo(a-30-i*8,b+45+i*24);x.lineTo(a+30+i*8,b+45+i*24);x.fill()}tron(a,b,6,'#ffd76a');mua.forEach(m=>tron((m[0]*W+Math.sin(x0/30+m[1]*9)*8),(m[1]*H),m[2]*2,'#fff'))}
+x.strokeStyle=ga===4?'#0000':'#cfe0ff66';x.lineWidth=1;x.beginPath();
+mua.forEach(m=>{m[1]=(m[1]+dt*m[2])%1;m[0]=(m[0]-dt*.15+1)%1;const a=m[0]*W,b=m[1]*H;x.moveTo(a,b);x.lineTo(a-4,b+15*m[2])});x.stroke();
+giot.forEach(d=>{if(d[2]>2.6)d[1]=(d[1]+dt*.07)%1;tron(d[0]*W,d[1]*H,d[2],'#dbe8ff55')})}
+const tinh=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function chay(t){const dt=Math.min((t-truoc)/1000,.05);truoc=t;if(!tinh&&!$('#tau').hidden)ve(dt);requestAnimationFrame(chay)}
+addEventListener('resize',()=>{if(!$('#tau').hidden)co()});
+/* Ga, sao băng, vé, hộp quà */
+$('#ga').onclick=()=>{ga=(ga+1)%GA.length;$('#tenga').textContent=GA[ga][0];ve(0)};
+c.onclick=()=>{bang=1;$('#doqua').textContent='🌠 Sao băng kìa! Chú ước một điều đi.'};
+const VE=['Chú vui là cháu vui lây rồi. Kể cháu nghe với!','Chú mệt thì dựa vào cháu một chút, việc để mai tính.','Chú không cần gồng đâu. Buồn thì nói, cháu nghe hết.','Chú lo gì cứ kể, mình gỡ từng chút một. Có cháu đây.'];
+all('#tam button').forEach(b=>b.onclick=()=>$('#ve').textContent=VE[b.dataset.m]);
+const QUA=['Đố chú: con gì đập thì sống, không đập thì chết? (Con tim)','Cái gì càng lau càng ướt? (Cái khăn)','Phiếu khen: hôm nay chú đã cố gắng rồi!','Thử thách: uống một ly nước và vươn vai thật cao.','Cái gì của chú mà người khác dùng nhiều hơn chú? (Tên của chú)'];
+$('#qua').onclick=()=>$('#doqua').textContent='🎁 '+QUA[soQua++%QUA.length];
+/* Thư và tim bay */
+function tim(){for(let i=0;i<24;i++){const e=document.createElement('div');e.textContent=['💗','💋','✨'][i%3];e.style.cssText=`position:fixed;left:${rnd(0,95)}vw;top:100%;font-size:${rnd(18,34)}px;pointer-events:none;z-index:9`;document.body.append(e);
+e.animate([{transform:'none',opacity:1},{transform:`translateY(-${rnd(60,110)}vh)`,opacity:0}],{duration:rnd(2000,4000),easing:'ease-out'}).onfinish=()=>e.remove()}}
+$('#thu').onclick=()=>{$('#doqua').textContent='Gửi chú Tân, cháu thương của cháu ơi: đi làm mệt thì nhớ có một toa tàu luôn sáng đèn đợi chú. Giáng Sinh này và nhiều mùa sau nữa, cháu vẫn muốn ngồi cạnh chú. Cháu thương chú nhiều. 🎄';tim()};
+/* Chuyện nhỏ */
+const chuyen={
+tra:['Ly trà cháu pha cho chú',['Trà còn ấm đó chú. Cháu không ở sát bên để nắm tay, nên gửi hơi ấm vào ly này trước nha.','Chú uống chậm thôi. Hôm nay chú gồng đủ rồi, ở đây với cháu thì được mệt.','Nếu mỗi ngụm trà là một lần cháu nhớ chú, chắc chú uống cả đêm cũng không hết.']],
+so:['Trang sổ cháu viết riêng',['Chú ơi, giữa bao nhiêu chuyến tàu, cháu mừng vì mình lên cùng một chuyến.','Cháu không hứa ngày nào cũng vui. Cháu chỉ hứa ngày buồn của chú sẽ không phải buồn một mình.','Điều cháu thích nhất hôm nay: được thương chú thêm một ngày nữa.']],
+nghe:['Lời cháu thủ thỉ bên tai',['Nhắm mắt lại đi chú. Cứ coi như cháu đang ngồi cạnh, đầu tựa vai chú, cùng nghe tiếng mưa.','Chú không cần giỏi giang suốt ngày đâu. Với cháu, chú bình an là vui nhất rồi.','Ngủ ngon nha người thương của cháu. Sáng dậy nhớ rằng có người đang nhớ chú.']]};
+let dangGo;
+function go(o,cau){clearInterval(dangGo);if(tinh){o.textContent=cau;return}const k=Array.from(cau);let i=0;o.textContent='';dangGo=setInterval(()=>{o.textContent+=k[i++];if(i>=k.length)clearInterval(dangGo)},28)}
+/* Ghi nhớ trên máy người xem */
+const doc=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ghi=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const dem={tra:0,so:0,nghe:0};
+all('.vat').forEach(b=>b.onclick=()=>{const k=b.dataset.v,[t,ds]=chuyen[k];$('#td').textContent=t;go($('#nd'),ds[dem[k]++%ds.length])});
+/* Tiếng mưa tự tạo */
+let ac;
+$('#am').onclick=e=>{if(ac){ac.close();ac=null;e.target.textContent='🔈 Bật tiếng mưa';return}
+ac=new (window.AudioContext||window.webkitAudioContext)();const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);let l=0;
+for(let i=0;i<d.length;i++){l=(l+.08*rnd(-1,1))/1.02;d[i]=l*1.8+rnd(-.04,.04)}
+const s=ac.createBufferSource(),v=ac.createGain();s.buffer=buf;s.loop=true;v.gain.value=.35;s.connect(v).connect(ac.destination);s.start();e.target.textContent='🔇 Tắt tiếng mưa'};
+/* GrabHug */
+const mon=[['💋','Những nụ hôn ngọt ngào','Ngọt 100%, giao bao nhiêu cũng được'],['🤗','Combo 10 cái ôm ấm áp','Siết vừa đủ, dùng dần cũng được'],['🌙','Nghe kể chuyện xuyên đêm','Cháu kể, chú chỉ việc nghe'],['💌','Lời chúc và động viên','Chúc chú ngủ ngon, mai làm việc thật vui']];
+const sl=mon.map(()=>0);
+function gio(){const n=sl.reduce((a,b)=>a+b);$('#gio').textContent=n?`${n} món, tổng cộng 0đ. Phí ship: một nụ cười.`:'Giỏ hàng đang trống. Chọn ít nhất một món nha.';$('#dat').disabled=!n;sl.forEach((q,i)=>$('#q'+i).textContent=q)}
+$('#menu').innerHTML=mon.map((m,i)=>`<div class="mon"><i>${m[0]}</i><div>${m[1]}<small>${m[2]} (0đ)</small></div><button data-i="${i}" data-d="-1" aria-label="Bớt">−</button><b id="q${i}">0</b><button data-i="${i}" data-d="1" aria-label="Thêm">+</button></div>`).join('');
+all('#menu button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sl[i]=Math.max(0,sl[i]+ +b.dataset.d);gio()});
+let hen;
+$('#dat').onclick=()=>{const ten=$('#ten').value.trim()||'Cháu';$('#quan').hidden=true;$('#ship').hidden=false;$('#tx').textContent=`Tài xế ${ten} đang trên đường tới dỗ dành chú`;
+const p=$('#duong'),L=p.getTotalLength(),bd=Date.now();clearInterval(hen);
+hen=setInterval(()=>{const k=Math.min((Date.now()-bd)/20000,1),q=p.getPointAtLength(L*k);$('#xe').setAttribute('x',q.x);$('#xe').setAttribute('y',q.y+8);
+$('#tt').textContent=k<.3?'Quán đang gói yêu thương thật kỹ…':k<.65?'Tài xế đang đội mưa chạy tới, che món thật kỹ cho khỏi nguội.':k<1?'Sắp tới nơi rồi, chú chuẩn bị dang tay nha!':'Đã giao tới 💋 Chú vất vả rồi, giờ để cháu thương chú nha.';
+if(k===1){clearInterval(hen);tim()}},60)};
+$('#lai').onclick=()=>{clearInterval(hen);$('#ship').hidden=true;$('#quan').hidden=false;sl.fill(0);gio()};
+/* Nam châm */
+const CAU=[['cháu thương chú','Nguyễn Minh Tân'],['chú giỏi lắm','đừng lo','có cháu ở đây'],['cứ từ từ','rồi sẽ ổn thôi'],['cháu tự hào','về chú nhiều lắm']];
+let cau=0,dong=CAU[0];
+const tuLanh=$('#tu');
+function rai(){const o=[...all('.nc').keys()].sort(()=>Math.random()-.5);
+all('.nc').forEach((e,i)=>{const k=o[i];e.style.left=Math.max(4,Math.min((k%3)/3*tuLanh.clientWidth+rnd(8,30),tuLanh.clientWidth-e.offsetWidth-8))+'px';e.style.top=Math.floor(k/3)*(330/Math.ceil(o.length/3))+rnd(8,30)+'px';e.style.rotate=rnd(-12,12)+'deg'});$('#nhan').textContent=''}
+function them(w){const e=document.createElement('div');e.className='nc';e.textContent=w;tuLanh.append(e);e.tabIndex=0;
+e.onkeydown=v=>{const h={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[v.key];if(!h)return;v.preventDefault();e.style.left=Math.max(0,Math.min(e.offsetLeft+h[0],tuLanh.clientWidth-e.offsetWidth))+'px';e.style.top=Math.max(0,Math.min(e.offsetTop+h[1],tuLanh.clientHeight-e.offsetHeight))+'px'};
+let dx,dy;e.onpointerdown=v=>{e.classList.remove('bay');tuLanh.append(e);e.setPointerCapture(v.pointerId);dx=v.clientX-e.offsetLeft;dy=v.clientY-e.offsetTop};
+e.onpointermove=v=>{if(!e.hasPointerCapture(v.pointerId))return;e.style.left=Math.max(0,Math.min(v.clientX-dx,tuLanh.clientWidth-e.offsetWidth))+'px';e.style.top=Math.max(0,Math.min(v.clientY-dy,tuLanh.clientHeight-e.offsetHeight))+'px'};return e}
+function taoChu(){tuLanh.textContent='';dong.join(' ').split(' ').forEach(them);rai()}
+$('#xep').onclick=()=>{const con=all('.nc');dong.forEach((d,r)=>{const es=d.split(' ').map(w=>con.splice(con.findIndex(e=>e.textContent===w),1)[0]),rong=es.reduce((t,e)=>t+e.offsetWidth+8,-8);let a=(tuLanh.clientWidth-rong)/2;
+es.forEach(e=>{e.classList.add('bay');e.style.left=a+'px';e.style.top=60+r*70+'px';e.style.rotate='0deg';a+=e.offsetWidth+8})});$('#nhan').textContent=dong.join(' ')+' 🤍';tim()};
+$('#doi').onclick=()=>{cau=(cau+1)%CAU.length;dong=CAU[cau];taoChu()};
+$('#themchu').onclick=()=>{const w=$('#moi').value.trim();if(!w)return;const e=them(w);e.style.left='20px';e.style.top='320px';$('#moi').value=''};
+$('#tron').onclick=()=>{all('.nc').forEach(e=>e.classList.add('bay'));rai()};
+/* Toa quà */
+function dem_(){const t=new Date(2026,11,25)-Date.now();if(t<=0){$('#noel').textContent='Giáng Sinh an lành nha chú Tân, cháu thương chú! 🎄';return}
+const g=Math.floor(t/1000);$('#noel').textContent=`Còn ${Math.floor(g/86400)} ngày ${Math.floor(g/3600)%24} giờ ${Math.floor(g/60)%60} phút ${g%60} giây`}
+setInterval(dem_,1000);dem_();
+const LY=['Vì chú mệt mà vẫn hỏi cháu ăn gì chưa.','Vì ở cạnh chú, cháu được là chính mình.','Vì chú chịu nghe cháu kể mấy chuyện không đầu không cuối.','Vì nụ cười của chú làm ngày của cháu nhẹ đi.','Vì chú là chú Tân, vậy thôi là đủ.'];
+let ly=0;$('#rut').onclick=()=>$('#lydo').textContent=LY[ly++%LY.length];
+['💋 Một nụ hôn','🤗 Một cái ôm thật lâu','🎧 Một tối nghe chú kể chuyện','🕊️ Một lần làm hòa trước'].forEach(p=>{const b=document.createElement('button');b.textContent=p;b.style.cssText='display:block;width:100%;margin:8px 0;border-style:dashed';const dung=()=>{b.textContent=p+' (đã dùng 💗)';b.disabled=true};if(doc(p))dung();b.onclick=()=>{dung();ghi(p,'1');tim()};$('#phieu').append(b)});
+let hn;
+$('#nhac').onclick=e=>{if(hn){hn.close();hn=null;e.target.textContent='🎵 Mở hộp nhạc';return}
+hn=new (window.AudioContext||window.webkitAudioContext)();const not=[523,659,784,659,880,784,659,587,523,587,659,784,659,587,523];
+for(let i=0;i<120;i++){const o=hn.createOscillator(),v=hn.createGain(),t=hn.currentTime+i*.45;o.frequency.value=not[i%not.length];v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(v).connect(hn.destination);o.start(t);o.stop(t+1.3)}
+e.target.textContent='🔇 Đóng hộp nhạc'};
+/* Ngày bên nhau */
+$('#ngay').onchange=e=>{const n=Math.floor((Date.now()-new Date(e.target.value+'T00:00'))/864e5);$('#bennhau').textContent=n>=0?`Đã ${n+1} ngày cháu có chú trong đời. 💗`:'Chọn một ngày đã qua nha chú.'};
+/* Hứng tim */
+$('#ngay').value=doc('ngay')||$('#ngay').value;
+$('#ngay').addEventListener('change',e=>ghi('ngay',e.target.value));
+$('#ngay').onchange({target:$('#ngay')});
+$('#choi').onclick=e=>{const nut=e.target,san=$('#san');let diem=0,con=40;nut.disabled=true;$('#diem').textContent='0 tim';
+const h=setInterval(()=>{const t=document.createElement('button');t.textContent='💗';t.setAttribute('aria-label','Hứng tim');t.style.cssText=`position:absolute;left:${rnd(0,85)}%;top:-50px;background:none;border:0;font-size:32px;padding:4px`;t.onpointerdown=()=>{diem++;$('#diem').textContent=diem+' tim';t.remove()};san.append(t);
+t.animate([{top:'-50px'},{top:'270px'}],{duration:2200}).onfinish=()=>t.remove();
+if(!--con){clearInterval(h);setTimeout(()=>{nut.disabled=false;$('#diem').textContent=`Chú hứng được ${diem} tim. Cháu thương chú nhiều hơn thế! 💋`;tim()},2200)}},500)};
+addEventListener('hashchange',mo);mo();requestAnimationFrame(chay);
+</script>
+</body></html>
